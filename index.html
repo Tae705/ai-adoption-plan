@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>사무업무 AI 도입 계획</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  업무 문서: 회사 검토용 제안서, 차분하고 정확하게
+   IDEA   결재 올리는 감사 보고서: 결론과 핵심 수치가 먼저, 표는 그 뒤
+   PICTURE 4단계 로드맵 띠 + 5장의 예산 계산기(인원·기간을 바꾸면 도구별 막대가 바로 바뀜)
+   COLOUR 흰 바탕, 먹색 #101418, 핵심 수치 한 곳만 노란 #ffd84a, 슬레이트 보조
+   TYPE   IBM Plex Sans KR 700 제목 + 400 본문
+   LAYOUT 제목·결론·핵심 수치 → 전폭 로드맵 → 목차 줄 → 본문 섹션, 휴대폰은 한 줄씩 쌓기 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--sub:light-dark(#55606b,#a3adb7);--rule:light-dark(#dfe3e7,#2a3138);--soft:light-dark(#f3f5f7,#181e24);--yel:#ffd84a;--yel-ink:#101418;--slate:light-dark(#3d4a57,#c3ccd5);--bar:light-dark(#c9d0d7,#3a444e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+[v-cloak]{display:none}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+.draft{background:var(--soft);border-bottom:1px solid var(--rule);font-size:14px;color:var(--sub);padding:10px max(5vw,16px)}
+.draft .wrap{display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:space-between}
+.draft b{color:var(--ink);font-weight:500}
+h1{font-size:clamp(32px,4.6vw,46px);line-height:1.12;letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance;font-weight:700}
+.lead{font-size:18px;max-width:46em;margin:0 0 28px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));border-top:2px solid var(--ink)}
+.fig-c{padding:16px 20px 14px 0;border-bottom:1px solid var(--rule)}
+.fig-c+.fig-c{padding-left:20px;border-left:1px solid var(--rule)}
+.fig-c .n{font-size:clamp(26px,3.2vw,34px);font-weight:700;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fig-c .l{font-size:14px;color:var(--sub)}
+.fig-c .l a{color:var(--sub)}
+.fig-c.key .n span{display:inline-block;background:var(--yel);color:var(--yel-ink);padding:2px 8px;line-height:1.2;margin-bottom:6px}
+h2.pic{font-size:22px;margin:0 0 4px;line-height:1.3}
+.cap{color:var(--sub);margin:0 0 20px;font-size:15px}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stage{padding:20px 22px 22px;border:1px solid var(--rule);border-right:0;background:var(--bg)}
+.stage:last-child{border-right:1px solid var(--rule)}
+.stage.now{background:var(--soft);border-top:4px solid var(--ink);padding-top:17px}
+.stage .no{font-size:14px;color:var(--sub)}
+.stage h3{font-size:20px;margin:2px 0;line-height:1.3}
+.stage .when{font-weight:500;font-size:15px;white-space:nowrap}
+.stage ul{margin:14px 0 0;padding:14px 0 0;border-top:1px solid var(--rule);list-style:none}
+.stage li{padding:3px 0;font-size:15px}
+.stage li::before{content:"";display:inline-block;width:6px;height:6px;background:var(--slate);margin:0 10px 2px 0;vertical-align:middle}
+.gate-row{position:relative}
+.axis{position:absolute;left:0;right:0;top:13px;border-top:1.5px solid var(--slate)}
+.axis::after{content:"";position:absolute;right:-1px;top:-6px;border:5px solid transparent;border-left:9px solid var(--slate);border-right:0}
+.gates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.gate{position:relative;padding:34px 12px 0 0;font-size:14px;color:var(--sub)}
+.gate::before{content:"";position:absolute;left:-9px;top:6px;width:14px;height:14px;transform:rotate(45deg);border:1.5px solid var(--slate);background:var(--bg)}
+.gate:first-child::before{display:none}
+.gate.big{color:var(--ink);font-weight:700}
+.gate.big::before{background:var(--yel);border-color:var(--yel-ink)}
+.gate-m{display:none;margin-top:12px;font-size:14px;color:var(--sub)}
+.gate-m.big{color:var(--ink);font-weight:700}
+nav.toc{border-block:1px solid var(--rule);background:var(--bg);z-index:5}
+nav.toc .wrap{display:flex;gap:4px 22px;overflow-x:auto;padding:12px max(5vw,16px);white-space:nowrap}
+nav.toc a{color:var(--sub);text-decoration:none;font-size:15px;flex:none;padding:6px 0}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--ink);text-decoration:underline}
+@media(min-width:900px){nav.toc{position:sticky;top:0}}
+section{padding:40px 0 8px;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+.sec{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px 40px}
+.sec h2{font-size:24px;line-height:1.3;margin:0;letter-spacing:-.01em}
+.sec h2 small{display:block;font-size:14px;color:var(--sub);font-weight:400;margin-bottom:4px}
+.body>p:first-child{font-size:17px;font-weight:500;margin-top:0}
+.body p{margin:0 0 14px;max-width:44em}
+.body ol,.body ul{margin:0 0 16px;padding-left:1.3em}
+.body li{margin:4px 0}
+h3.sub{font-size:17px;margin:22px 0 8px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:4px 0 18px}
+th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:8px 12px 8px 0;font-size:14px}
+td{border-bottom:1px solid var(--rule);padding:10px 12px 10px 0;vertical-align:top}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.pick td{background:var(--soft)}
+tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--ink);padding-left:10px}
+.tag{display:inline-block;font-size:13px;border:1px solid var(--ink);padding:0 6px;margin-left:6px;white-space:nowrap;font-weight:400}
+.note{font-size:14px;color:var(--sub)}
+/* 예산 계산기 */
+.calc{border:1px solid var(--rule);border-top:4px solid var(--ink);margin:4px 0 22px}
+.calc-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 20px;padding:18px 20px;border-bottom:1px solid var(--rule)}
+.calc label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+.field{display:flex;align-items:center;gap:8px}
+.field input[type=number]{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--sub);background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums;min-height:44px}
+.field span{font-size:14px;color:var(--sub);white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--ink);height:28px;margin:6px 0 0}
+input:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px;border-bottom:1px solid var(--rule);align-items:center}
+.presets .pl{font-size:14px;color:var(--sub);margin-right:4px}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--soft)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button.quiet{border-color:var(--rule);color:var(--sub)}
+.calc-out{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr);gap:20px 28px;padding:20px}
+.big .bl{font-size:14px;color:var(--sub)}
+.big .bv{font-size:clamp(30px,4vw,40px);font-weight:700;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
+.big .bv mark{background:var(--yel);color:var(--yel-ink);padding:2px 8px;display:inline-block}
+.big .bs{font-size:15px;margin:6px 0 14px;font-variant-numeric:tabular-nums}
+.bars{list-style:none;margin:0;padding:0}
+.bars li{margin:0 0 14px}
+.bars button{all:unset;display:block;width:100%;cursor:pointer;padding:6px 8px;margin:-6px -8px 0;box-sizing:content-box}
+.bars button:focus-visible{outline:2px solid var(--ink)}
+.bars .top{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.bars .top b{font-weight:500}
+.bars .top .num{font-weight:700}
+.track{height:14px;background:var(--soft);margin-top:6px}
+.fill{height:100%;background:var(--bar);transition:width .25s}
+.bars li.on .fill{background:var(--ink)}
+.bars li.on .top b{font-weight:700}
+.bars .meta{font-size:13px;color:var(--sub);margin-top:4px;font-variant-numeric:tabular-nums}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px;margin-bottom:18px}
+.rule{border:1px solid var(--rule);padding:16px 18px}
+.rule h3{font-size:16px;margin:0 0 8px}
+.rule.no{border-top:4px solid #d64545}
+.rule.cond{border-top:4px solid var(--yel)}
+.rule.yes{border-top:4px solid var(--slate)}
+.rule ul{margin:0;padding-left:1.1em;font-size:15px}
+.prog{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--sub);margin:0 0 6px}
+.prog .track{flex:1;height:8px;margin:0}
+.prog .fill{background:var(--ink)}
+.checks{list-style:none;padding:0;margin:0 0 16px}
+.checks li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--rule)}
+.checks input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--ink)}
+.checks label{cursor:pointer}
+.checks input:checked+label{color:var(--sub);text-decoration:line-through}
+footer{color:var(--sub);font-size:14px;border-top:1px solid var(--rule)}
+@media(max-width:820px){.sec{grid-template-columns:minmax(0,1fr)}.calc-out{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.road{grid-template-columns:minmax(0,1fr)}.stage{border-right:1px solid var(--rule);border-bottom:0}.stage:last-child{border-bottom:1px solid var(--rule)}.gate-row{display:none}.gate-m{display:block}}
+@media(max-width:600px){.calc-in{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:6px 6px 6px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0 3px 6.5em;text-align:start}.stack td::before{content:attr(data-l);float:left;width:6em;margin-left:-6.5em;color:var(--sub);font-size:13px}.stack td.num{text-align:start}.fig-c+.fig-c{padding-left:0;border-left:0}}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<div class="draft"><div class="wrap"><span><b>초안</b> · 회사 검토와 결정 전입니다. 일정·인원·예산은 제안값입니다.</span><span>2026-12-02 · MES 운영·AX 담당</span></div></div>
+
+<header class="band">
+ <div class="wrap">
+  <h1>테크노전자 사무업무 AI 도입 계획(안)</h1>
+  <p class="lead">반복 사무 작업에 기업용 AI를 도입하되, 고객사 자료와 사내 정보가 새지 않도록 사용 규칙을 함께 정합니다. 2개월 시범 운영 결과를 보고한 뒤에 확대 여부를 결정합니다.</p>
+  <div class="figs">
+   <div class="fig-c"><div class="n">5명 내외</div><div class="l">시범 인원</div></div>
+   <div class="fig-c"><div class="n">2개월</div><div class="l">시범 기간, 2027년 1~2월</div></div>
+   <div class="fig-c key"><div class="n"><span>월 약 13.4만 원</span></div><div class="l">시범 비용, Claude Team 5명 · <a href="#tool">계산해 보기</a></div></div>
+   <div class="fig-c"><div class="n">5개 항목</div><div class="l">회사가 결정할 사항</div></div>
+  </div>
+ </div>
+</header>
+
+<div class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2 class="pic">시범 결과를 보고 확대를 결정하는 4단계 계획</h2>
+  <p class="cap">단계 사이의 마름모는 다음 단계로 넘어가기 위한 완료 기준입니다.</p>
+  <div class="road">
+   <div class="stage now"><div class="no">1단계</div><h3>준비</h3><div class="when">2026년 12월</div>
+    <ul><li>사용 규칙 확정</li><li>도구·요금제 결정</li><li>시범 부서·인원 선정</li></ul>
+    <div class="gate-m">완료 기준: 규칙 승인, 계정 발급</div></div>
+   <div class="stage"><div class="no">2단계</div><h3>시범 운영</h3><div class="when">2027년 1~2월</div>
+    <ul><li>5명 내외 실업무 사용</li><li>사례·문제점 수집</li><li>절감 시간 측정</li></ul>
+    <div class="gate-m big">완료 기준: 시범 결과 보고, 확대 승인</div></div>
+   <div class="stage"><div class="no">3단계</div><h3>확대</h3><div class="when">2027년 3~4월</div>
+    <ul><li>효과 본 부서로 확대</li><li>사내 활용 가이드 배포</li><li>부서별 교육</li></ul>
+    <div class="gate-m">완료 기준: 교육 완료, 가이드 배포</div></div>
+   <div class="stage"><div class="no">4단계</div><h3>자동화</h3><div class="when">2027년 5월~</div>
+    <ul><li>반복 작업 자동화</li><li>사내 자료 연결</li><li>원본 대비 검증</li></ul>
+    <div class="gate-m">완료 기준: 과제별 원본 대비 검증</div></div>
+  </div>
+  <div class="gate-row">
+   <div class="axis"></div>
+   <div class="gates">
+    <div class="gate"></div>
+    <div class="gate">규칙 승인·계정 발급</div>
+    <div class="gate big">시범 결과 보고·확대 승인</div>
+    <div class="gate">교육 완료·가이드 배포</div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<nav class="toc" aria-label="목차"><div class="wrap">
+ <a href="#goal">목적</a><a href="#now">현재 상황</a><a href="#steps">단계별 할 일</a><a href="#dept">부서별 활용</a><a href="#tool">도구·예산 계산</a><a href="#rules">사용 규칙</a><a href="#edu">교육</a><a href="#kpi">성과 측정</a><a href="#risk">위험과 대응</a><a href="#decide">결정 사항</a>
+</div></nav>
+
+<main class="band" style="padding-top:8px">
+<div class="wrap" id="app" v-cloak>
+
+<section id="goal"><div class="sec"><h2><small>1</small>목적</h2><div class="body">
+ <p>문서 작성, 요약, 엑셀 정리, 자료 찾기 같은 반복 작업을 AI에 맡겨, 직원이 판단과 현장 업무에 더 많은 시간을 쓰게 합니다.</p>
+ <ol><li v-for="g in goals" :key="g">{{ g }}</li></ol>
+</div></div></section>
+
+<section id="now"><div class="sec"><h2><small>2</small>현재 상황</h2><div class="body">
+ <p>회사 차원의 AI 도구와 사용 규칙이 아직 없습니다. 개인 계정에 입력한 자료는 회사가 관리할 수 없습니다.</p>
+ <ul><li v-for="s in situation" :key="s">{{ s }}</li></ul>
+</div></div></section>
+
+<section id="steps"><div class="sec"><h2><small>3</small>단계별 할 일</h2><div class="body">
+ <p>준비와 시범 운영 단계에서 할 일입니다. 체크하면 이 브라우저에만 저장됩니다.</p>
+ <template v-for="grp in stepGroups" :key="grp.id">
+  <h3 class="sub">{{ grp.title }}</h3>
+  <div class="prog"><span class="num">{{ doneCount(grp.items) }} / {{ grp.items.length }}</span><div class="track"><div class="fill" :style="{width: doneCount(grp.items) / grp.items.length * 100 + '%'}"></div></div></div>
+  <ul class="checks">
+   <li v-for="it in grp.items" :key="it.id"><input type="checkbox" :id="it.id" v-model="checked[it.id]"><label :for="it.id">{{ it.text }}</label></li>
+  </ul>
+ </template>
+</div></div></section>
+
+<section id="dept"><div class="sec"><h2><small>4</small>부서별 활용 계획</h2><div class="body">
+ <p>우선 과제는 LG 생산계획 변환 자동화와 회의록·보고서 초안 작성 두 가지입니다.</p>
+ <table class="stack"><thead><tr><th>부서</th><th>활용 업무</th><th>기대 효과</th></tr></thead><tbody>
+  <tr v-for="d in depts" :key="d.name" :class="{pick: d.first}"><td><b>{{ d.name }}</b><span v-if="d.first" class="tag">우선</span></td><td>{{ d.work }}</td><td>{{ d.effect }}</td></tr>
+ </tbody></table>
+ <p class="note">생산계획 변환은 매번 반복되고 오류가 MES 데이터 전체에 영향을 줍니다. 회의록·보고서 초안은 모든 부서에 해당하고 효과가 바로 보입니다.</p>
+</div></div></section>
+
+<section id="tool"><div class="sec"><h2><small>5</small>도구 선택과 예산 계산</h2><div class="body">
+ <p>시범은 이미 쓰고 있는 Claude Team으로 시작하고, 확대 전에 시범 결과와 비용을 보고 다시 정합니다.</p>
+
+ <div class="calc" aria-label="예산 계산기">
+  <div class="calc-in">
+   <div><label for="c-seats">인원</label>
+    <div class="field"><input id="c-seats" type="number" min="1" max="200" step="1" v-model.number="seats" inputmode="numeric"><span>명</span></div>
+    <input type="range" min="1" max="50" step="1" v-model.number="seats" aria-label="인원 조절"></div>
+   <div><label for="c-months">기간</label>
+    <div class="field"><input id="c-months" type="number" min="1" max="36" step="1" v-model.number="months" inputmode="numeric"><span>개월</span></div>
+    <input type="range" min="1" max="24" step="1" v-model.number="months" aria-label="기간 조절"></div>
+   <div><label for="c-rate">환율</label>
+    <div class="field"><input id="c-rate" type="number" min="500" max="3000" step="0.01" v-model.number="rate" inputmode="decimal"><span>원/달러</span></div>
+    <p class="note" style="margin:8px 0 0">기본값: 2026-11-30 기준 1,338.63원</p></div>
+  </div>
+  <div class="presets">
+   <span class="pl">빠른 선택</span>
+   <button v-for="p in presets" :key="p.label" type="button" :aria-pressed="seats === p.seats && months === p.months" @click="seats = p.seats; months = p.months">{{ p.label }}</button>
+   <button type="button" class="quiet" @click="reset">처음 값으로</button>
+  </div>
+  <div class="calc-out">
+   <div class="big">
+    <div class="bl">{{ picked.name }} · {{ n }}명</div>
+    <div class="bv"><mark>월 {{ won(monthly(picked)) }}</mark></div>
+    <div class="bs">{{ m }}개월 합계 <b>{{ won(monthly(picked) * m) }}</b></div>
+    <div class="note">1인 월 ${{ picked.usd }} × {{ r.toLocaleString('ko-KR') }}원 = {{ exact(perSeat(picked)) }}<br>× {{ n }}명 × {{ m }}개월</div>
+   </div>
+   <ul class="bars" aria-label="도구별 비용 비교">
+    <li v-for="t in tools" :key="t.id" :class="{on: t.id === pick}">
+     <button type="button" :aria-pressed="t.id === pick" @click="pick = t.id">
+      <div class="top"><b>{{ t.short }}<span v-if="t.proposed" class="tag">제안</span></b><span class="num">월 {{ won(monthly(t)) }}</span></div>
+      <div class="track"><div class="fill" :style="{width: monthly(t) / maxMonthly * 100 + '%'}"></div></div>
+      <div class="meta">{{ m }}개월 {{ won(monthly(t) * m) }} · 1인 월 {{ exact(perSeat(t)) }}</div>
+     </button>
+    </li>
+   </ul>
+  </div>
+ </div>
+ <p class="note">연간 약정 기본 좌석 정가 기준이며 세금과 추가 사용료는 뺐습니다. 연간 약정은 시범 2개월만 써도 약정 기간 비용이 나올 수 있으니 계약 조건을 확인해야 합니다. 출처: <a href="https://claude.com/pricing">Claude</a> · <a href="https://openai.com/business/pricing/">ChatGPT</a> · <a href="https://workspace.google.com/pricing">Google Workspace</a></p>
+
+ <h3 class="sub">도구별 특징</h3>
+ <table class="stack"><thead><tr><th>서비스</th><th>특징</th></tr></thead><tbody>
+  <tr v-for="t in tools" :key="t.id" :class="{pick: t.proposed}"><td>{{ t.name }}<span v-if="t.proposed" class="tag">제안</span></td><td>{{ t.note }}</td></tr>
+ </tbody></table>
+ <h3 class="sub">선택 기준</h3>
+ <ul><li v-for="c in criteria" :key="c">{{ c }}</li></ul>
+</div></div></section>
+
+<section id="rules"><div class="sec"><h2><small>6</small>사용 규칙(안)</h2><div class="body">
+ <p>AI는 초안까지 만들고, 결재·발송·시스템 반영은 사람이 합니다.</p>
+ <div class="rules">
+  <div v-for="r in rules" :key="r.title" class="rule" :class="r.kind"><h3>{{ r.title }}</h3><ul><li v-for="x in r.items" :key="x">{{ x }}</li></ul></div>
+ </div>
+</div></div></section>
+
+<section id="edu"><div class="sec"><h2><small>7</small>교육 계획</h2><div class="body">
+ <p>교육 자료는 시범 운영에서 모은 실제 사례로 만듭니다.</p>
+ <table class="stack"><thead><tr><th>대상</th><th>내용</th><th class="num">시간(제안)</th></tr></thead><tbody>
+  <tr v-for="e in edu" :key="e[0]"><td>{{ e[0] }}</td><td>{{ e[1] }}</td><td class="num">{{ e[2] }}</td></tr>
+ </tbody></table>
+</div></div></section>
+
+<section id="kpi"><div class="sec"><h2><small>8</small>성과 측정</h2><div class="body">
+ <p>절감 시간을 비용으로 환산해 좌석 비용과 비교하면 확대 여부를 판단하기 쉽습니다.</p>
+ <table class="stack"><thead><tr><th>지표</th><th>측정 방법</th></tr></thead><tbody>
+  <tr v-for="k in kpis" :key="k[0]"><td>{{ k[0] }}</td><td>{{ k[1] }}</td></tr>
+ </tbody></table>
+</div></div></section>
+
+<section id="risk"><div class="sec"><h2><small>9</small>위험과 대응</h2><div class="body">
+ <p>가장 큰 위험은 고객사 자료 유출이며, 기업용 계정과 입력 금지 규칙으로 막습니다.</p>
+ <table class="stack"><thead><tr><th>위험</th><th>대응</th></tr></thead><tbody>
+  <tr v-for="(r, i) in risks" :key="r[0]" :class="{pick: i === 0}"><td>{{ r[0] }}</td><td>{{ r[1] }}</td></tr>
+ </tbody></table>
+</div></div></section>
+
+<section id="decide"><div class="sec"><h2><small>10</small>회사가 결정할 사항</h2><div class="body">
+ <p>아래 다섯 가지가 정해지면 1단계 준비를 마칠 수 있습니다.</p>
+ <div class="prog"><span class="num">{{ doneCount(decisions) }} / {{ decisions.length }}</span><div class="track"><div class="fill" :style="{width: doneCount(decisions) / decisions.length * 100 + '%'}"></div></div></div>
+ <ul class="checks">
+  <li v-for="it in decisions" :key="it.id"><input type="checkbox" :id="it.id" v-model="checked[it.id]"><label :for="it.id">{{ it.text }}</label></li>
+ </ul>
+</div></div></section>
+
+</div>
+</main>
+
+<footer class="band"><div class="wrap">㈜테크노전자 · 사무업무 AI 도입 계획(안) · 2026-12-02 작성 · 회사 검토 전 초안</div></footer>
+
+<script src="https://unpkg.com/vue@3.4.38/dist/vue.global.prod.js"></script>
+<script>
+{
+ const KEY = 'ai-plan-v2';
+ let saved = {};
+ try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+ const DEF = { seats: 5, months: 2, rate: 1338.63, pick: 'claude' };
+ const store = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
+
+ Vue.createApp({
+  data() {
+   return {
+    seats: saved.seats ?? DEF.seats,
+    months: saved.months ?? DEF.months,
+    rate: saved.rate ?? DEF.rate,
+    pick: saved.pick ?? DEF.pick,
+    checked: saved.checked ?? {},
+    presets: [
+     { label: '시범 5명 · 2개월', seats: 5, months: 2 },
+     { label: '시범 5명 · 12개월', seats: 5, months: 12 },
+     { label: '확대 20명 · 12개월', seats: 20, months: 12 }
+    ],
+    tools: [
+     { id: 'claude', short: 'Claude Team', name: 'Claude Team Standard', usd: 20, proposed: true, note: '범용. 시범 사용 중인 도구와 같음. 사용량 초과 시 추가 구매' },
+     { id: 'chatgpt', short: 'ChatGPT Business', name: 'ChatGPT Business Standard', usd: 20, note: '범용. 사용량 초과 시 추가 구매' },
+     { id: 'gws', short: 'Google Workspace (Gemini)', name: 'Google Workspace Business Standard (Gemini 포함)', usd: 14, note: '메일·문서·저장공간을 함께 도입할 때 유리. 회사가 Google을 쓰지 않으면 비교가 어려움' }
+    ],
+    goals: ['직원들이 안전한 기업용 AI를 일상 업무에 쓸 수 있게 한다.', '부서별로 효과가 확인된 활용 방법을 사내 표준으로 정리한다.', '반복 작업 중 효과가 큰 것부터 자동화한다.'],
+    situation: ['사무업무 AX 전환은 MES 운영 담당자가 함께 맡고 있습니다.', 'MES 담당 업무에 Claude를 시범 사용 중입니다. 문서 정리, 매뉴얼 분석, 데이터 대조, 업체 요청서 초안에 쓰고 있습니다.', '회사는 LG전자 협력사로 생산계획 같은 고객사 자료를 다룹니다. 자료 취급 규칙이 특히 중요합니다.'],
+    stepGroups: [
+     { id: 's1', title: '1단계 준비 · 2026년 12월', items: [
+      { id: 's1-1', text: '6장의 사용 규칙을 회사와 검토해 확정한다.' },
+      { id: 's1-2', text: '5장의 도구 중 하나를 고르고, 요금제와 결제 방식을 정한다.' },
+      { id: 's1-3', text: '시범 부서와 인원을 고른다. 문서 작업이 많고 새 도구에 거부감이 적은 사람이 좋다.' },
+      { id: 's1-4', text: '시범 기간에 측정할 업무와 측정 방법을 정한다(8장).' }] },
+     { id: 's2', title: '2단계 시범 운영 · 2027년 1~2월', items: [
+      { id: 's2-1', text: '시범 인원에게 기본 사용법과 금지 사항을 30분 정도 안내한다.' },
+      { id: 's2-2', text: '주 1회 사례를 모은다: 어떤 업무에, 어떻게 물었는지, 시간이 얼마나 줄었는지, 문제는 무엇이었는지.' },
+      { id: 's2-3', text: '잘 된 질문 방식은 부서별 예시 모음으로 정리한다.' },
+      { id: 's2-4', text: '2개월 후 결과를 회사에 보고하고 확대 여부를 결정받는다.' }] }
+    ],
+    depts: [
+     { name: '생산', first: true, work: '생산일보·실적 집계, LG 생산계획 → MES 업로드 양식 변환, 작업 지시 문서 정리', effect: '반복 집계 시간 감소, 변환 오류 감소' },
+     { name: '품질', work: '검사 기준서 정리, 불량 보고서·클레임 답변서 초안, 검사 결과 집계', effect: '보고서 작성 시간 감소, 문서 형식 통일' },
+     { name: '구매·자재', work: '발주·독촉 메일, 단가 비교표, 실사재고와 시스템 재고 대조', effect: '대조 시간 감소, 누락 발견' },
+     { name: '관리·영업', first: true, work: '공문, 회의록, 계약서 요약, 견적서·수주서 정리', effect: '문서 작성 시간 감소' },
+     { name: 'MES 담당', work: '매뉴얼 질의응답, 기준정보 대조, 장애 정리, 업체 요청서', effect: '장애 대응 시간 단축, 업체 소통 정확도 향상' }
+    ],
+    criteria: ['회사가 이미 쓰는 메일·문서 도구와의 연결', '입력 자료를 AI 학습에 쓰지 않는 기업용 데이터 보호 조건', '좌석 추가·회수, 사용량 확인 같은 관리자 기능', '시범 사용자의 실제 만족도'],
+    rules: [
+     { kind: 'no', title: '입력 금지', items: ['시스템 계정, 비밀번호, 서버 접속 정보', '직원·고객 개인정보(주민번호, 연락처, 급여 등)', '회사가 지정한 기밀 자료'] },
+     { kind: 'cond', title: '조건부 허용 (회사 결정)', items: ['LG 생산계획, 고객사 도면·사양서: 비밀유지 조건 확인 뒤 기업용 계정에서만 허용할지 결정', '단가, 원가, 거래처 정보: 기업용 계정에서만'] },
+     { kind: 'yes', title: '사용 원칙', items: ['회사가 발급한 기업용 계정만 사용', '숫자·사실·계약 내용은 사람이 확인', '외부 발송 문서는 작성자가 검토·책임', 'MES 업로드, DB 수정은 사람이 직접', '문제 발생 시 바로 AX 담당자에게 알림'] }
+    ],
+    edu: [['전 사용자', '사용 규칙, 기본 사용법, 잘 묻는 방법', '30분'], ['부서별', '부서 업무 예시 실습(보고서, 메일, 엑셀)', '1시간'], ['관리자', '좌석 관리, 사용량 확인, 규칙 위반 대응', '30분']],
+    kpis: [['절감 시간', '대상 업무를 AI 사용 전후로 몇 번 측정해 1건당 소요 시간 비교'], ['사용률', '발급 좌석 중 주 1회 이상 사용하는 인원 비율'], ['품질', '자동화 결과물의 오류 건수, 원본 대비 대조 결과'], ['만족도', '시범 종료 시 간단한 설문']],
+    risks: [['고객사 자료나 기밀 유출', '기업용 계정만 사용, 입력 금지 정보 규칙, 교육'], ['AI가 틀린 내용을 그럴듯하게 작성', '사람 검토 의무화, 숫자는 원본과 대조'], ['일부 직원만 쓰고 정착하지 않음', '부서별 실제 사례 공유, 쉬운 과제부터 시작'], ['비용 증가(사용량 초과)', '관리자 콘솔에서 사용량과 지출 한도 관리'], ['담당자 1명에게 의존', '부서별 활용 담당자 지정, 가이드 문서화']],
+    decisions: [
+     { id: 'd-1', text: '도입 여부와 시범 범위(부서, 인원)' },
+     { id: 'd-2', text: '사용할 도구와 요금제, 예산' },
+     { id: 'd-3', text: '고객사 자료(LG 생산계획 등)를 AI에 넣는 것을 허용할지와 그 조건' },
+     { id: 'd-4', text: '사용 규칙 승인' },
+     { id: 'd-5', text: '부서별 활용 담당자 지정' }
+    ]
+   };
+  },
+  computed: {
+   n() { return Math.max(1, Math.round(Number(this.seats) || 1)); },
+   m() { return Math.max(1, Math.round(Number(this.months) || 1)); },
+   r() { const v = Number(this.rate); return v > 0 ? v : DEF.rate; },
+   picked() { return this.tools.find(t => t.id === this.pick) || this.tools[0]; },
+   maxMonthly() { return Math.max(...this.tools.map(t => this.monthly(t))); },
+   snapshot() { return { seats: this.n, months: this.m, rate: this.r, pick: this.pick, checked: this.checked }; }
+  },
+  watch: { snapshot: { handler: s => store(s), deep: true } },
+  methods: {
+   perSeat(t) { return Math.round(t.usd * this.r); },
+   monthly(t) { return this.perSeat(t) * this.n; },
+   won(v) { return v >= 10000 ? '약 ' + (Math.round(v / 100) * 100).toLocaleString('ko-KR') + '원' : v.toLocaleString('ko-KR') + '원'; },
+   exact(v) { return v.toLocaleString('ko-KR') + '원'; },
+   doneCount(items) { return items.filter(it => this.checked[it.id]).length; },
+   reset() { this.seats = DEF.seats; this.months = DEF.months; this.rate = DEF.rate; this.pick = DEF.pick; }
+  }
+ }).mount('#app');
+}
+</script>
+</body>
+</html>
